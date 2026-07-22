@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('app_emprunt_delete', {'id': emprunt.id}) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer cet emprunt ?');" class="d-inline">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ emprunt.id) }}">
+    <button class="btn btn-danger">Supprimer</button>
+</form>

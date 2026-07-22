@@ -1,3 +1,48 @@
 body {
-    background-color: skyblue;
+  background: linear-gradient(to right, rgb(209, 135, 51), rgb(13, 13, 27));
+}
+
+.table-dark {
+  --bs-table-bg: #8298b8;
+  --bs-table-color: #423a3a;
+  --bs-table-border-color: #142338;
+}
+
+.btn-primary {
+  background-color: #1f3350;
+  border-color: #1f3350;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #142338;
+  border-color: #142338;
+}
+
+.btn-info {
+  background-color: #3d5a80;
+  border-color: #3d5a80;
+  color: #fff;
+}
+
+.btn-info:hover {
+  background-color: #2d4463;
+  border-color: #2d4463;
+  color: #fff;
+}
+
+.btn-warning {
+  background-color: #c9a227;
+  border-color: #c9a227;
+  color: #1f3350;
+}
+
+.btn-warning:hover {
+  background-color: #b1911f;
+  border-color: #b1911f;
+  color: #1f3350;
+}
+
+form {
+  max-width: 500px;
 }

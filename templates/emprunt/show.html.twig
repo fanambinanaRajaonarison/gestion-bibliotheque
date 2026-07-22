@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Emprunt{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1 class="mb-4">Emprunt de {{ emprunt.nomEmprunteur }}</h1>
+
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <th class="table-dark">Id</th>
+                    <td>{{ emprunt.id }}</td>
+                </tr>
+                <tr>
+                    <th class="table-dark">Date</th>
+                    <td>{{ emprunt.date ? emprunt.date|date('Y-m-d') : '' }}</td>
+                </tr>
+                <tr>
+                    <th class="table-dark">Nom de l'emprunteur</th>
+                    <td>{{ emprunt.nomEmprunteur }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a href="{{ path('app_emprunt_index') }}" class="btn btn-secondary">Retour à la liste</a>
+        <a href="{{ path('app_emprunt_edit', {'id': emprunt.id}) }}" class="btn btn-warning">Modifier</a>
+        {{ include('emprunt/_delete_form.html.twig') }}
+    </div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des livres{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1 class="mb-4">Liste des livres</h1>
+
+        <form method="get" action="{{ path('app_livre_index') }}" class="mb-4 d-flex gap-2">
+            <input type="text" name="recherche" class="form-control" placeholder="Rechercher un titre..." value="{{ recherche }}">
+            <button type="submit" class="btn btn-primary">Rechercher</button>
+        </form>
+
+        <table class="table table-striped table-hover table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Id</th>
+                    <th>Titre</th>
+                    <th>Année de publication</th>
+                    <th>Disponible</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for livre in livres %}
+                <tr>
+                    <td>{{ livre.id }}</td>
+                    <td>{{ livre.titre }}</td>
+                    <td>{{ livre.anneePublication }}</td>
+                    <td>{{ livre.disponible ? 'Oui' : 'Non' }}</td>
+                    <td>
+                        <a href="{{ path('app_livre_show', {'id': livre.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                        <a href="{{ path('app_livre_edit', {'id': livre.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Aucun livre trouvé</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{{ path('app_livre_new') }}" class="btn btn-primary">Ajouter un livre</a>
+    </div>
+{% endblock %}
